@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Student Details</h2>
+
+<input id="name" placeholder="Enter Name"><br>
+<input id="email" placeholder="Enter Email"><br>
+
+<button onclick="add()">Add</button>
+<h2>Saved Lists</h2>
+
+<div id="result"></div>
+
+<script>
+
+function add() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    let x = new XMLHttpRequest();
+
+    x.open("POST", "https://jsonplaceholder.typicode.com/users", true);
+
+    x.setRequestHeader("Content-Type", "application/json");
+
+    x.onload = function() {
+
+        let data = JSON.parse(x.responseText);
+
+        document.getElementById("result").innerHTML +=
+        "<p>Name: " + data.name +
+        "<br>Email: " + data.email + "</p>";
+
+        // Clear input boxes
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+    };
+
+    x.send(JSON.stringify({
+        name: name,
+        email: email
+    }));
+}
+
+</script>
+
+</body>
+</html>

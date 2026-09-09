@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="regForm">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Phone: <input type="text" id="phone"><br><br>
+    Password: <input type="password" id="password"><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<script>
+$("#regForm").submit(function(e) {
+    e.preventDefault();
+
+    let name = $("#name").val();
+    let email = $("#email").val();
+    let phone = $("#phone").val();
+    let password = $("#password").val();
+
+    if (name == "")
+        alert("Enter Name");
+    else if (!email.includes("@"))
+        alert("Invalid Email");
+    else if (phone.length != 10)
+        alert("Phone must be 10 digits");
+    else if (password.length < 6)
+        alert("Password must be 6 characters");
+    else
+        alert("Registration Successful!");
+});
+</script>
+
+</body>
+</html>
